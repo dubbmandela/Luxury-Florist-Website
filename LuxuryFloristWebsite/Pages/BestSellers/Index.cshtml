@@ -1,0 +1,46 @@
+﻿@page
+@model LuxuryFlorist.Pages.BestSellers.BestSellersModel
+@{
+    ViewData["Title"] = "Best Sellers";
+}
+
+<!-- ✅ Hero Video Section -->
+<video autoplay muted loop id="bgVideo">
+    <source src="~/videos/luxury florist brand clip.mp4" type="video/mp4" />
+</video>
+<div class="video-overlay"></div>
+
+<!-- ✅ Hero Heading (sits ON TOP of the video) -->
+<div class="hero-text">
+    <h1>THE BEST SELLERS</h1>
+</div>
+
+<!-- ✅ Spacer ensures page content does NOT overlap video -->
+<div class="spacer"></div>
+
+
+<!-- ✅ Main Best Sellers Content (starts BELOW the video area) -->
+<section class="best-seller-section">
+    <div class="container">
+
+        <!-- Product Filters Partial -->
+        <partial name="_ProductFilters" model="Model" />
+
+        <div class="row g-4 mt-4">
+            @foreach (var product in Model.Products)
+            {
+                <div class="col-md-4 col-sm-6 col-12">
+                    <div class="card product-card border-0 shadow-sm">
+                        <img src="@product.ImageUrl" alt="@product.Title" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>@product.Title</h5>
+                            <p>R@product.Price</p>
+                            <a class="btn btn-dark" href="/Product/Details/@product.Id">View</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+    </div>
+</section>

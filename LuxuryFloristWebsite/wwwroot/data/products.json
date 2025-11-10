@@ -1,0 +1,68 @@
+[
+  {
+    "Id": 1,
+    "Title": "Red Rose Bouquet",
+    "Slug": "red-rose-bouquet",
+    "Description": "A classic bouquet of fresh red roses arranged with lush greenery.",
+    "Price": 650,
+    "ImageUrl": "/images/products/red-roses.jpg",
+    "Category": "Bouquets",
+    "Occasions": "Love,Romance,Anniversary",
+    "IsBestSeller": true
+  },
+  {
+    "Id": 2,
+    "Title": "White Lily Arrangement",
+    "Slug": "white-lily-arrangement",
+    "Description": "Elegant white lilies beautifully arranged in a glass vase.",
+    "Price": 780,
+    "ImageUrl": "/images/products/white-lilies.jpg",
+    "Category": "Arrangements",
+    "Occasions": "Sympathy,Funeral,Peace",
+    "IsBestSeller": false
+  },
+  {
+    "Id": 3,
+    "Title": "Mixed Spring Basket",
+    "Slug": "mixed-spring-basket",
+    "Description": "A colourful basket of seasonal spring flowers full of freshness.",
+    "Price": 540,
+    "ImageUrl": "/images/products/spring-basket.jpg",
+    "Category": "Baskets",
+    "Occasions": "Birthday,Get Well,Thank You",
+    "IsBestSeller": true
+  },
+  {
+    "Id": 4,
+    "Title": "Sunflower Smile Bouquet",
+    "Slug": "sunflower-smile-bouquet",
+    "Description": "Bright sunflowers wrapped in natural craft paper — perfect for cheering someone up.",
+    "Price": 480,
+    "ImageUrl": "/images/products/sunflowers.jpg",
+    "Category": "Bouquets",
+    "Occasions": "Birthday,Get Well,Congratulations",
+    "IsBestSeller": false
+  },
+  {
+    "Id": 5,
+    "Title": "Orchid Luxury Vase",
+    "Slug": "orchid-luxury-vase",
+    "Description": "A premium orchid arrangement placed in a ceramic vase.",
+    "Price": 1200,
+    "ImageUrl": "/images/products/orchids.jpg",
+    "Category": "Arrangements",
+    "Occasions": "Anniversary,Love,Premium",
+    "IsBestSeller": true
+  },
+  {
+    "Id": 6,
+    "Title": "Pink Daisy Delight",
+    "Slug": "pink-daisy-delight",
+    "Description": "Soft pink daisies arranged with accent greens.",
+    "Price": 390,
+    "ImageUrl": "/images/products/pink-daisies.jpg",
+    "Category": "Bouquets",
+    "Occasions": "Birthday,New Baby,Thank You",
+    "IsBestSeller": false
+  }
+]

@@ -1,0 +1,62 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Video Section -->
+<video autoplay muted loop id="bgVideo">
+    <source src="~/videos/luxury florist brand clip.mp4" type="video/mp4" />
+</video>
+<div class="video-overlay"></div>
+
+<div class="hero-text">
+    <h1>Shop for flowers today!</h1>
+    <a class="btn btn-light" href="/BestSellers">SHOP&nbsp;&nbsp;NOW</a>
+</div>
+
+<div class="spacer"></div>
+
+<!-- Best Seller Section -->
+<section class="best-seller-section">
+    <div class="container">
+        <h2>BEST SELLER</h2>
+        <p class="lead">Our most popular bouquets and gifts.</p>
+
+        <div class="row g-4 mt-4">
+            <!-- Example product cards -->
+            <div class="col-md-4 col-sm-6 col-12">
+                <div class="card product-card border-0 shadow-sm">
+                    <img src="~/images/F1.1.png" alt="Fresh Roses">
+                    <div class="card-body">
+                        <h5>Fresh Roses</h5>
+                        <p>R499.00</p>
+                        <a class="btn btn-dark" href="/Product/Details/1">View</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 col-12">
+                <div class="card product-card border-0 shadow-sm">
+                    <img src="~/images/F2.png" alt="Gift Box">
+                    <div class="card-body">
+                        <h5>Gift Box</h5>
+                        <p>R250.00</p>
+                        <a class="btn btn-dark" href="/Product/Details/2">View</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 col-12">
+                <div class="card product-card border-0 shadow-sm">
+                    <img src="~/images/F3.png" alt="Picnic Basket">
+                    <div class="card-body">
+                        <h5>Picnic Basket</h5>
+                        <p>R799.00</p>
+                        <a class="btn btn-dark" href="/Product/Details/3">View</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

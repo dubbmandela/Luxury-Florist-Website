@@ -1,0 +1,43 @@
+﻿@page
+@model LuxuryFlorist.Pages.Birthday.BirthdayModel
+@{
+    ViewData["Title"] = "Birthday";
+}
+
+<!-- ✅ Hero Video Section -->
+<video autoplay muted loop id="bgVideo">
+    <source src="~/videos/luxury florist brand clip.mp4" type="video/mp4" />
+</video>
+<div class="video-overlay"></div>
+
+<!-- ✅ Large Title ON the video -->
+<div class="hero-text">
+    <h1>BIRTHDAY COLLECTION</h1>
+</div>
+
+<!-- ✅ Spacer prevents overlap when scrolling -->
+<div class="spacer"></div>
+
+<section class="best-seller-section">
+    <div class="container">
+
+        <!-- ✅ Product filters -->
+        <partial name="_ProductFilters" model="Model" />
+
+        <div class="row g-4 mt-4">
+            @foreach (var product in Model.Products)
+            {
+                <div class="col-md-4 col-sm-6 col-12">
+                    <div class="card product-card border-0 shadow-sm">
+                        <img src="@product.ImageUrl" alt="@product.Title" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>@product.Title</h5>
+                            <p>R@product.Price</p>
+                            <a class="btn btn-dark" href="/Product/Details/@product.Id">View</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

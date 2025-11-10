@@ -1,0 +1,373 @@
+﻿@using LuxuryFlorist.Pages
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+
+@{
+    // Detect current page path for active highlighting
+    var currentPath = Context.Request.Path.Value?.ToLower();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Luxury Florist</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSS & Icons -->
+    <link href="~/Bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Bootstrap/css/bootstrap-icons.css" rel="stylesheet" />
+    <link href="~/FontAwesome/css/all.css" rel="stylesheet" />
+
+    <!-- JS -->
+    <script src="~/Bootstrap/js/jquery.min.js"></script>
+    <script src="~/Bootstrap/js/popper.min.js"></script>
+    <script src="~/Bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Head", required: false)
+
+    <style>
+        :root {
+            --typeHeaderPrimary: Inter;
+            --typeBasePrimary: Poppins;
+        }
+
+        /* ========================
+                           Base Layout + Video Style
+                       ========================= */
+        #bgVideo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            object-fit: cover;
+            z-index: -2;
+            background-color: black;
+            filter: blur(5px) brightness(0.6);
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: -1;
+        }
+
+        /* Hero Section */
+        .hero-text {
+            position: relative;
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+            color: white;
+            z-index: 1;
+            padding-top: 180px;
+        }
+
+            .hero-text h1 {
+                font-size: 3rem;
+                font-weight: 700;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-text .btn {
+                font-size: 1.25rem;
+                padding: 0.75rem 2rem;
+                border-radius: 50px;
+                font-weight: bold;
+                letter-spacing: 0.3em;
+            }
+
+        .best-seller-section {
+            background-color: #fff;
+            text-align: center;
+            padding: 50px 0;
+        }
+
+            .best-seller-section h2 {
+                font-family: var(--typeHeaderPrimary);
+                font-weight: 600;
+                letter-spacing: 0.1em;
+                margin-bottom: 20px;
+            }
+
+            .best-seller-section .btn {
+                border-radius: 50px;
+                font-weight: bold;
+                letter-spacing: 0.2em;
+                margin-bottom: 40px;
+            }
+
+        .product-card img {
+            border-radius: 15px;
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+            .product-card img:hover {
+                transform: scale(1.05);
+            }
+
+        .product-card .card-body {
+            text-align: center;
+        }
+
+        .product-card h5 {
+            font-weight: 600;
+        }
+
+        .spacer {
+            height: 100px;
+        }
+
+        nav.navbar {
+            z-index: 1000;
+        }
+
+        /* Branding Bar */
+        .row.branding-bar {
+            background-color: #3D3D3D;
+            color: white;
+            padding: 30px 0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Navbar Logo */
+        nav.navbar .navbar-logo {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 180px;
+        }
+
+        /* ========================
+                           Responsive Design
+                       ========================= */
+        @@media (max-width: 992px) {
+            #bgVideo, .video-overlay {
+                height: 60vh;
+            }
+
+            .hero-text {
+                height: 25vh;
+                padding-top: 80px;
+            }
+
+                .hero-text h1 {
+                    font-size: 2rem;
+                }
+
+                .hero-text .btn {
+                    font-size: 1rem;
+                    padding: 0.5rem 1.5rem;
+                    letter-spacing: 0.2em;
+                }
+        }
+
+        @@media (max-width: 576px) {
+            #bgVideo, .video-overlay {
+                height: 55vh;
+            }
+
+            .hero-text {
+                height: auto;
+                padding-top: 60px;
+                padding-bottom: 20px;
+            }
+
+                .hero-text h1 {
+                    font-size: 1.5rem;
+                    line-height: 1.3;
+                    margin-bottom: 1rem;
+                    padding: 0 10px;
+                }
+
+                .hero-text .btn {
+                    font-size: 0.9rem;
+                    padding: 0.4rem 1.2rem;
+                    letter-spacing: 0.15em;
+                }
+
+            .best-seller-section {
+                padding: 30px 10px;
+            }
+
+            .product-card img {
+                height: 200px;
+            }
+
+            .row.branding-bar {
+                padding: 15px 0;
+                font-size: 0.9rem;
+            }
+
+            nav.navbar .navbar-logo {
+                position: static;
+                transform: none;
+                max-width: 120px;
+                margin: 0 auto;
+            }
+
+            nav.navbar .d-flex.align-items-center.gap-2.me-3 {
+                gap: 1rem;
+            }
+
+            nav.navbar .btn i {
+                font-size: 1rem;
+            }
+
+            nav.navbar .btn {
+                padding: 0.3rem 0.5rem;
+            }
+
+            .offcanvas-body a {
+                padding: 12px 0;
+                font-size: 1rem;
+            }
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50px 0 0 50px;
+            padding: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+            width: 55px;
+            overflow: hidden;
+            transition: width 0.35s ease;
+            z-index: 1050;
+        }
+
+            .whatsapp-float i {
+                font-size: 1.7rem;
+                flex-shrink: 0;
+            }
+
+            .whatsapp-float .whatsapp-text {
+                display: inline-block;
+                white-space: nowrap;
+                opacity: 0;
+                margin-left: 8px;
+                transition: opacity 0.35s ease;
+            }
+
+            .whatsapp-float:hover {
+                width: 280px;
+            }
+
+                .whatsapp-float:hover .whatsapp-text {
+                    opacity: 1;
+                }
+
+        @@media (max-width: 768px) {
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                top: auto;
+                width: 55px;
+                height: 55px;
+                border-radius: 50%;
+                justify-content: center;
+            }
+
+                .whatsapp-float:hover {
+                    width: 55px;
+                }
+
+                .whatsapp-float .whatsapp-text {
+                    display: none;
+                }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Branding Bar -->
+    <div class="row branding-bar">
+        <span class="ms-3 fw-bold">WELCOME TO LUXURY FLORIST</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar bg-transparent position-relative py-2">
+        <div class="container-fluid d-flex align-items-center justify-content-between position-relative">
+
+            <!-- Left: Drawer Button -->
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-light p-0 ms-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#navDrawer">
+                    <i class="bi bi-list fs-3"></i>
+                </button>
+            </div>
+
+            <!-- Center: Logo -->
+            <div class="navbar-logo mx-auto">
+                <img class="img-fluid" src="~/images/LuxuryFlorist-Logo-Final-Black3.png" alt="Luxury Florist Logo" />
+            </div>
+
+            <!-- Right: Icons -->
+            <div class="d-flex align-items-center gap-2 me-3">
+                <button class="btn btn-link text-light p-2" type="button"><i class="bi bi-person fs-5"></i></button>
+                <button class="btn btn-link text-light p-2" type="button"><i class="bi bi-search fs-5"></i></button>
+                <button class="btn btn-link text-light p-2" type="button"><i class="bi bi-bag fs-5"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Offcanvas Drawer -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="navDrawer">
+        <div class="offcanvas-header">
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <a href="/BestSellers" class="text-dark text-decoration-none @(currentPath?.StartsWith("/bestsellers") == true ? "fw-bold" : "")">BEST SELLERS</a><hr>
+            <a href="/Birthday" class="text-dark text-decoration-none @(currentPath?.StartsWith("/birthday") == true ? "fw-bold" : "")">BIRTHDAY</a><hr>
+            <a href="/Occasions" class="text-dark text-decoration-none @(currentPath?.StartsWith("/occasions") == true ? "fw-bold" : "")">SHOP BY OCCASIONS</a><hr>
+            <a href="/Collection" class="text-dark text-decoration-none @(currentPath?.StartsWith("/collection") == true ? "fw-bold" : "")">SHOP BY COLLECTION</a><hr>
+            <a href="/Flowers" class="text-dark text-decoration-none @(currentPath?.StartsWith("/flowers") == true ? "fw-bold" : "")">SHOP BY FLOWERS</a><hr>
+            <a href="/Account" class="text-dark text-decoration-none @(currentPath?.StartsWith("/account") == true ? "fw-bold" : "")">Login</a><hr class="mt-3">
+
+            @* Optional: Product Filters partial *@
+            @* <partial name="_ProductFilters" model="Model" /> *@
+
+            <div class="d-flex gap-3 ps-1 mt-2">
+                <a href="https://instagram.com" target="_blank" class="text-dark fs-5"><i class="bi bi-instagram"></i></a>
+                <a href="https://facebook.com" target="_blank" class="text-dark fs-5"><i class="bi bi-facebook"></i></a>
+                <a href="https://youtube.com" target="_blank" class="text-dark fs-5"><i class="bi bi-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/27793146901" target="_blank" class="whatsapp-float">
+        <i class="bi bi-whatsapp"></i>
+        <span class="whatsapp-text">WHATSAPP customer care team</span>
+    </a>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

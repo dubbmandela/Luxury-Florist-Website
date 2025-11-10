@@ -1,0 +1,26 @@
+﻿@using LuxuryFlorist.Services
+@inject IProductService ProductService
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <label>Category</label>
+        <select class="form-select" id="categorySelect" onchange="location = this.value;">
+            <option value="">All</option>
+            @foreach (var category in await ProductService.GetCategoriesAsync())
+            {
+                <option value="?category=@category">@category</option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-4">
+        <label>Occasion</label>
+        <select class="form-select" id="occasionSelect" onchange="location = this.value;">
+            <option value="">All</option>
+            @foreach (var occasion in await ProductService.GetOccasionsAsync())
+            {
+                <option value="?occasion=@occasion">@occasion</option>
+            }
+        </select>
+    </div>
+</div>
